@@ -37,9 +37,13 @@ void	PhoneBook::search()
 {
 	int	count;
 	int input_index;
-
+	int start = 0;
+	
 	if (this->_index > 8)
+	{
+		start = this->_index % 8;
 		count = 8;
+	}
 	else
 		count = this->_index;
 
@@ -48,10 +52,11 @@ void	PhoneBook::search()
 	std::cout << "|----------|----------|----------|----------|" << std::endl;
 	for (int i = 0; i < count; i++)
 	{
+		int real_pos = (start + i) % 8;
 		std::cout << "|" << std::setw(10) << (i + 1);
-		std::cout << "|" << std::setw(10) << set_format(this->_contacts[i].getFirstName());
-		std::cout << "|" << std::setw(10) << set_format(this->_contacts[i].getLastName());
-		std::cout << "|" << std::setw(10) << set_format(this->_contacts[i].getNickname());
+		std::cout << "|" << std::setw(10) << set_format(this->_contacts[real_pos].getFirstName());
+		std::cout << "|" << std::setw(10) << set_format(this->_contacts[real_pos].getLastName());
+		std::cout << "|" << std::setw(10) << set_format(this->_contacts[real_pos].getNickname());
 		std::cout << "|" << std::endl;
 	}
 	std::cout << " ------------------------------------------- " << std::endl;
@@ -66,7 +71,8 @@ void	PhoneBook::search()
 	}
 	else
 	{
-		this->_contacts[input_index - 1].viewContact();
+		int real_pos = (start + input_index - 1) % 8;
+		this->_contacts[real_pos].viewContact();
 		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	}
 }

@@ -14,14 +14,14 @@
 
 NAME         = Phonebook
 CC           = c++
-CFLAGS       = -Wall -Wextra -Werror -std=c++98
+CFLAGS       = -Wall -Wextra -Werror -std=c++98 -MMD -MP
 RM           = rm -f
 
 # ========================= DIRECTORIOS Y ARCHIVOS =========================== #
 
 SOURCES      = PhoneBook.cpp \
 				main.cpp \
-				Contact.cpp \
+				Contact.cpp
 
 # ========================= OBJETOS =========================== #
 OBJSDIR     = ./obj/
@@ -70,3 +70,7 @@ fclean: clean
 	$(RM) $(NAME)
 
 re: fclean all
+
+# ========================= DEPENDENCIAS ===================================== #
+DEPS = $(OBJS:.o=.d)
+-include $(DEPS)

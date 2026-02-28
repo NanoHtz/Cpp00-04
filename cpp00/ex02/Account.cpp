@@ -73,7 +73,7 @@ void Account::makeDeposit(int deposit)
 
 bool Account::makeWithdrawal(int withdrawal)
 {
-	if (_amount > withdrawal)
+	if (_amount >= withdrawal)
 	{
 		_displayTimestamp();
 		_nbWithdrawals++;
