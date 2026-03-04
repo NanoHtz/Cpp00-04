@@ -22,15 +22,11 @@ int main(int ac, char **av)
 		return (1);
 	}
 	std::string arg = av[1];
-	for (size_t i = 0; i < arg.length(); i++)
+	int start = 0;
+	if (av[1][0] == '+')
+		start = 1;
+	for (size_t i = start; i < arg.length(); i++)
 	{
-		if (av[1][1] == '+')
-			i++;
-		if (av[1][i] == '-' && std::isdigit(av[1][i + 1]) )
-		{
-			std::cout << "Use positive numbers. Usage: ./horde <+number>" << std::endl;
-			return (1);
-		}
 		if (!std::isdigit(av[1][i]))
 		{
 			std::cout << "Use numbers. Usage: ./horde <+number>" << std::endl;

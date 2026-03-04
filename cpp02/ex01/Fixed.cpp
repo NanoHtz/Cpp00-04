@@ -2,6 +2,7 @@
 
 Fixed::Fixed()
 {
+	
 	this->_number = 0;
 	std::cout << "Default constructor called" << std::endl;
 }
@@ -47,18 +48,18 @@ Fixed::Fixed( const int n )
 
 Fixed::Fixed( const float n )
 {
-	this->_number = roundf(n * 256);
+	this->_number = roundf(n * (1 << _decimal));
 	std::cout << "Float constructor called" << std::endl;
 }
 
 float Fixed::toFloat( void ) const
 {
-	return (float)this->_number / (float)(256);
+	return (float)this->_number / (float)(1 << _decimal);
 }
 
 int Fixed::toInt( void ) const
 {
-	return (int)this->_number / (256);
+	return this->_number >> _decimal;
 }
 
 std::ostream & operator<<( std::ostream & o, Fixed const & i ) {
