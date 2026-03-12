@@ -3,7 +3,7 @@
 
 # include "ClapTrap.hpp"
 
-class FragTrap : virtual public  ClapTrap
+class FragTrap : virtual public ClapTrap
 {
     public:
         // Canonical form
@@ -12,7 +12,7 @@ class FragTrap : virtual public  ClapTrap
 		FragTrap(const FragTrap &other);
 		FragTrap &operator=(const FragTrap &other);
 
-        FragTrap(std::string name);
+        FragTrap(const std::string& name);
 
         void highFivesGuys(void);
 

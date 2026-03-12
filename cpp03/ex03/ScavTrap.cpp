@@ -1,6 +1,6 @@
 # include "ScavTrap.hpp"
 
-ScavTrap::ScavTrap()
+ScavTrap::ScavTrap() : ClapTrap()
 {
     this->_name = "ScavTrap Default_Constructor";
     this->_energy_points = 50;
@@ -9,7 +9,7 @@ ScavTrap::ScavTrap()
     std::cout << "ScavTrap Default constructor called" << std::endl;
 }
 
-ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
+ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
 {
     this->_energy_points = 50;
     this->_hit_points = 100;
@@ -29,15 +29,10 @@ ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other)
 
 ScavTrap &ScavTrap::operator=(const ScavTrap &other)
 {
-	if (&other != this)
-	{
-		this->_name = other._name;
-        this->_energy_points = other._energy_points;
-        this->_hit_points = other._hit_points;
-        this->_attack_damage = other._attack_damage;
-	}
-	std::cout << "ScavTrap Copy assignment operator called" << std::endl;
-	return (*this);
+    if (&other != this)
+        ClapTrap::operator=(other);
+    std::cout << "ScavTrap Copy assignment operator called" << std::endl;
+    return (*this);
 }
 
 void ScavTrap::attack(const std::string& target)

@@ -3,7 +3,7 @@
 
 # include "ClapTrap.hpp"
 
-class ScavTrap : virtual public  ClapTrap
+class ScavTrap : virtual public ClapTrap
 {
     public:
         // Canonical form
@@ -12,7 +12,7 @@ class ScavTrap : virtual public  ClapTrap
 		ScavTrap(const ScavTrap &other);
 		ScavTrap &operator=(const ScavTrap &other);
 
-        ScavTrap(std::string name);
+        ScavTrap(const std::string& name);
         void attack(const std::string& target);
 
         void guardGate();

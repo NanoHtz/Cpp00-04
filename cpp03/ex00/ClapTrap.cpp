@@ -9,7 +9,7 @@ ClapTrap::ClapTrap()
     std::cout << "Default constructor called" << std::endl;
 }
 
-ClapTrap::ClapTrap(std::string name)
+ClapTrap::ClapTrap(const std::string& name)
 {
     this->_name = name;
     this->_energy_points = 10;
@@ -58,7 +58,7 @@ void ClapTrap::attack(const std::string& target)
 
 void ClapTrap::takeDamage(unsigned int amount)
 {
-    this->_hit_points = this->_hit_points - (int)amount;
+    this->_hit_points = this->_hit_points - static_cast<int>(amount);
     std::cout << "ClapTrap " << this->_name << " receiving "<< amount << " damage." << std::endl;
     if (this->_hit_points <= 0)
     {
@@ -72,7 +72,7 @@ void ClapTrap::beRepaired(unsigned int amount)
     if (this->_energy_points >= 1 && this->_hit_points >= 1)
     {
         this->_energy_points--;
-        this->_hit_points = this->_hit_points + (int)amount;
+        this->_hit_points = this->_hit_points + static_cast<int>(amount);
         std::cout << "ClapTrap " << this->_name << " repaired " << amount << " hit points." << std::endl;
     }
     else

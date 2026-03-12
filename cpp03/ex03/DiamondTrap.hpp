@@ -18,7 +18,7 @@ class DiamondTrap : public ScavTrap , public FragTrap
 		DiamondTrap(const DiamondTrap &other);
 		DiamondTrap &operator=(const DiamondTrap &other);
 
-        DiamondTrap(std::string name);
+        DiamondTrap(const std::string& name);
         void whoAmI();
 
 };

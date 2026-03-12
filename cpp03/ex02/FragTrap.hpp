@@ -12,7 +12,7 @@ class FragTrap : public ClapTrap
 		FragTrap(const FragTrap &other);
 		FragTrap &operator=(const FragTrap &other);
 
-        FragTrap(std::string name);
+        FragTrap(const std::string& name);
 
         void highFivesGuys(void);
 
