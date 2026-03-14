@@ -35,18 +35,9 @@ int main()
     for (int k = 0; k < 4; k++)
         delete zoo[k];
 
-
-    std::cout << "\n=== Test copia ===" << std::endl;
-    Dog dog1;
-    Dog dog2(dog1);
-    Dog dog3;
-    dog3 = dog1;
-
-
-    std::cout << "\n=== WrongAnimal (sin virtual) ===" << std::endl;
+    std::cout << "\n=== WrongAnimal ===" << std::endl;
     const WrongAnimal* wMeta = new WrongAnimal();
     const WrongAnimal* wCat  = new WrongCat();
-    std::cout << "Type: " << wCat->getType() << std::endl;
     wMeta->makeSound();
     wCat->makeSound();
     delete wMeta;
