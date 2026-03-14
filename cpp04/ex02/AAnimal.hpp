@@ -2,7 +2,6 @@
 #define AANIMAL_HPP
 
 #include <iostream>
-#include <cctype>
 #include <string>
 
 class AAnimal

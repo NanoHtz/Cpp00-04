@@ -1,5 +1,5 @@
-# include "Cat.hpp"
-# include "Brain.hpp"
+#include "Cat.hpp"
+#include "Brain.hpp"
 
 Cat::Cat()
 {
@@ -34,4 +34,9 @@ Cat &Cat::operator=(const Cat &other)
 void Cat::makeSound() const
 {
     std::cout << "Miau Miau!" << std::endl;
+}
+
+Brain* Cat::getBrain() const
+{
+    return this->_ideas;
 }

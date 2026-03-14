@@ -1,5 +1,5 @@
-# include "Dog.hpp"
-# include "Brain.hpp"
+#include "Dog.hpp"
+#include "Brain.hpp"
 
 Dog::Dog()
 {
@@ -34,4 +34,9 @@ Dog &Dog::operator=(const Dog &other)
 void Dog::makeSound() const
 {
     std::cout << "Guau Guau!" << std::endl;
+}
+
+Brain* Dog::getBrain() const
+{
+    return this->_ideas;
 }

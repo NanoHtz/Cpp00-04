@@ -1,4 +1,9 @@
 Ex00:
+
+    Con virtual el compilador consulta la tabla de funciones virtuales en tiempo de ejecución,
+    ahi se da cuenta que el puntero animal, apunta a dog, y que debe destruir primero dog para luego destruir el de animal.
+
+
     Introduce el polimorfismo. Que significa literalmente "Muchas formas", permite que un
     puntero o referencia de una clase base (como Animal) ejecute el código de la clase
     derivada real que guarda en memoria (como Dog o Cat).

@@ -22,6 +22,12 @@ int main()
             animals[i] = new Cat();
     }
 
+    std::cout << "\n--- Sonidos del array ---" << std::endl;
+    for (int i = 0; i < numAnimals; i++) {
+        std::cout << animals[i]->getType() << ": ";
+        animals[i]->makeSound();
+    }
+
     std::cout << "\n--- Destruyendo el array ---" << std::endl;
     for (int i = 0; i < numAnimals; i++)
         delete animals[i];

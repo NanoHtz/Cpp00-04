@@ -2,7 +2,7 @@
 #define DOG_HPP
 
 #include "Animal.hpp"
-# include "Brain.hpp"
+#include "Brain.hpp"
 
 class Dog : public Animal
 {
@@ -18,6 +18,8 @@ class Dog : public Animal
 		Dog &operator=(const Dog &other);
 
         virtual void makeSound() const;
+        //prueba extra
+        Brain* getBrain() const;
 
 };
 
